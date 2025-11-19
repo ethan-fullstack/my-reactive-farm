@@ -1,21 +1,9 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>my-reactive-farm</title>
-    <!-- Anti-FOUC: aplica .dark antes de cargar el CSS -->
-    <script>
-      try {
-        const s = localStorage.getItem("theme"); // "dark" | "light" | null
-        const prefersDark = window.matchMedia(
-          "(prefers-color-scheme: dark)"
-        ).matches;
-        const shouldDark = s ? s === "dark" : prefersDark;
-        if (shouldDark) document.documentElement.classList.add("dark");
-      } catch {}
-    </script>
+    <title>My Reactive Farm</title>
   </head>
   <body>
     <div id="root"></div>

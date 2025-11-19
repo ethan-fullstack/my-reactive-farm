@@ -19,13 +19,15 @@ export default function Farm() {
   const [typeFilter, setTypeFilter] = useState("all");
   const [statusFilter, setStatusFilter] = useState("all");
   const [query, setQuery] = useState("");
+  const [minAge, setMinAge] = useState(""); 
 
-  // Error de envío desde el formulario (red / servidor)
+  // Error de API al crear animal
   const [submitError, setSubmitError] = useState(null);
 
-  // Carga inicial con useEffect
+  // Cargar animales al inicio
   useEffect(() => {
     let cancelled = false;
+
     async function fetchAnimals() {
       try {
         setLoading(true);
@@ -38,52 +40,57 @@ export default function Farm() {
         if (!cancelled) setLoading(false);
       }
     }
+
     fetchAnimals();
     return () => {
       cancelled = true;
     };
   }, []);
 
-  // Crear animal (llamado por AnimalForm)
+  // Crear animal
   async function handleCreate(animal) {
     try {
       setSubmitError(null);
       const created = await createAnimal(animal);
-      // Optimistic update (prepend)
+
       setAnimals((prev) => [created, ...prev]);
       return created;
     } catch (err) {
       setSubmitError("Could not create the animal. Try again.");
-      throw err; // mantiene el flujo del formulario
+      throw err;
     }
   }
 
-  // Derivar lista filtrada + búsqueda
+  // Filtrar animales (todo en un solo useMemo)
   const filteredAnimals = useMemo(() => {
     const q = query.trim().toLowerCase();
+
     return animals.filter((a) => {
       const byType = typeFilter === "all" || a.type === typeFilter;
       const byStatus = statusFilter === "all" || a.status === statusFilter;
+
       const byQuery =
         q.length === 0 ||
         a.name?.toLowerCase().includes(q) ||
         a.type?.toLowerCase().includes(q) ||
         String(a.weight).includes(q) ||
         String(a.age).includes(q);
-      return byType && byStatus && byQuery;
+
+      // 👇 AGREGADO: filtro por edad mínima
+      const byMinAge = minAge === "" || a.age >= Number(minAge);
+
+      return byType && byStatus && byQuery && byMinAge;
     });
-  }, [animals, typeFilter, statusFilter, query]);
+  }, [animals, typeFilter, statusFilter, query, minAge]); // 
 
   return (
     <Layout title="My Reactive Farm 🐄🌾">
-      {/* Loading / Error de carga */}
       {loading && <Loader message="Fetching animals from the farm…" />}
       {loadError && <Alert variant="error">{loadError}</Alert>}
 
-      {/* Contenido principal */}
       {!loading && !loadError && (
         <div className="space-y-8">
-          {/* Formulario controlado para crear animales */}
+          {/* Formulario */}
           <section aria-labelledby="create-animal">
             <h2 id="create-animal" className="mb-3 text-xl font-semibold">
               Add new animal
@@ -91,19 +98,15 @@ export default function Farm() {
             <AnimalForm onSubmit={handleCreate} submitError={submitError} />
           </section>
 
-          {/* Filtros y lista */}
+          {/* Lista + filtros */}
           <section aria-labelledby="animals-list">
             <h2 id="animals-list" className="sr-only">
               Animals
             </h2>
 
             <AnimalList animals={filteredAnimals}>
-              {/* Controls (composición) */}
               <div className="flex flex-wrap items-center gap-3">
                 {/* Search */}
-                <label className="sr-only" htmlFor="search">
-                  Search
-                </label>
                 <input
                   id="search"
                   type="search"
@@ -114,14 +117,11 @@ export default function Farm() {
                 />
 
                 {/* Type filter */}
-                <label className="sr-only" htmlFor="type-filter">
-                  Type
-                </label>
                 <select
                   id="type-filter"
                   value={typeFilter}
                   onChange={(e) => setTypeFilter(e.target.value)}
-                  className="rounded-md border border-gray-300 px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-green-600 dark:border-neutral-700 dark:bg-neutral-800 dark:text-gray-100"
+                  className="rounded-md border px-3 py-2 text-sm"
                 >
                   {TYPES.map((t) => (
                     <option key={t} value={t}>
@@ -131,14 +131,11 @@ export default function Farm() {
                 </select>
 
                 {/* Status filter */}
-                <label className="sr-only" htmlFor="status-filter">
-                  Status
-                </label>
                 <select
                   id="status-filter"
                   value={statusFilter}
                   onChange={(e) => setStatusFilter(e.target.value)}
-                  className="rounded-md border border-gray-300 px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-green-600 dark:border-neutral-700 dark:bg-neutral-800 dark:text-gray-100"
+                  className="rounded-md border px-3 py-2 text-sm"
                 >
                   {STATUSES.map((s) => (
                     <option key={s} value={s}>
@@ -146,6 +143,16 @@ export default function Farm() {
                     </option>
                   ))}
                 </select>
+
+                {/* Min age */}
+                <input
+                  type="number"
+                  min="0"
+                  value={minAge}
+                  onChange={(e) => setMinAge(e.target.value)}
+                  placeholder="Min age"
+                  className="w-28 rounded-md border px-3 py-2 text-sm"
+                />
               </div>
             </AnimalList>
           </section>

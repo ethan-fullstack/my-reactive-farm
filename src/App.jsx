@@ -1,12 +1,15 @@
+import { BrowserRouter, Routes, Route } from "react-router-dom";
+import Home from "./pages/home.jsx";
 import Farm from "./pages/Farm.jsx";
-import DarkModeToggle from "./components/DarkModeToggle.jsx";
 
 function App() {
   return (
-    <>
-      <Farm />
-      <DarkModeToggle />
-    </>
+    <BrowserRouter>
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/farm" element={<Farm />} />
+      </Routes>
+    </BrowserRouter>
   );
 }
 
