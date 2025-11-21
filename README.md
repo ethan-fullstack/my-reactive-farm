@@ -1,16 +1,17 @@
-# React + Vite
+### Actividad 1 — Modificación de estado
+ 
+Estado modificado: `typeFilter`  
+Valor inicial cambiado de `"all"` a `"cow"`.
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+const [typeFilter, setTypeFilter] = useState("cow"); // Cambio de 'all' a 'cow'
+const [statusFilter, setStatusFilter] = useState("all");
+const [query, setQuery] = useState("");
 
-Currently, two official plugins are available:
+**Qué cambió visualmente:**  
+Al cargar la aplicación, en lugar de mostrar todos los animales, solo se mostró el animal cuyo tipo es `"cow"`.  
+Esto se debe a que el filtro ahora aplica automáticamente desde el inicio.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
 
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+**Relación con renderizado:**  
+React vuelve a renderizar la interfaz según el valor del estado `typeFilter`.  
+Como `typeFilter` ahora tiene el valor `"cow"` desde el inicio, la lista de animales se filtra automáticamente y solo se muestran los animales que coinciden con ese tipo.
