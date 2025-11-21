@@ -1,16 +1,42 @@
-# React + Vite
+# Actividad 3 — Mejorar el formulario
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+## Mejoras implementadas
 
-Currently, two official plugins are available:
+Se realizaron dos mejoras en el formulario de creación de animales para mejorar la experiencia del usuario:
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+1. **Validación en tiempo real**:  
+   - Se agregaron mensajes de error que se muestran inmediatamente cuando un campo obligatorio está vacío o el valor ingresado es incorrecto (por ejemplo, edad o peso no numérico).  
+   - Esto evita que el usuario envíe un formulario con datos inválidos y proporciona retroalimentación instantánea.
 
-## React Compiler
+2. **Autofocus en el primer campo**:  
+   - Al abrir el formulario, el cursor se coloca automáticamente en el primer campo de entrada (nombre del animal).  
+   - Esto mejora la fluidez al llenar el formulario, evitando que el usuario tenga que hacer clic antes de escribir.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Qué cambió visualmente
 
-## Expanding the ESLint configuration
+- Aparecen mensajes de error en rojo debajo de los campos cuando los datos no son válidos.  
+- Al abrir el formulario, el cursor ya está en el campo "Nombre", listo para escribir.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Relación con la experiencia de usuario
+
+- La validación en tiempo real reduce errores y frustración, asegurando que los datos sean correctos antes de enviarlos.  
+- El autofocus acelera la interacción y hace que el formulario sea más intuitivo y cómodo de usar.
+
+## Líneas de código modificadas (ejemplos)
+
+```javascript
+// Validación en tiempo real dentro del formulario
+{errors.name && <p className="text-red-500 text-sm">{errors.name}</p>}
+
+// Autofocus en el primer input
+<input
+  type="text"
+  name="name"
+  value={form.name}
+  onChange={handleChange}
+  autoFocus
+  className="..."
+/>
+```
+
+Estas modificaciones hacen que el formulario sea más amigable, eficiente y accesible para los usuarios.
