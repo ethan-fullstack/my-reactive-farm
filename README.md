@@ -1,16 +1,43 @@
-# React + Vite
+Actividad 3 – Mejorar el Formulario 
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Mejorar la experiencia del usuario en el formulario de creación de animales (AnimalForm.jsx).
 
-Currently, two official plugins are available:
+Realicé dos mejoras enfocadas en usabilidad y claridad.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+ Mejora 1: Placeholders más claros y descriptivos
+ 
 
-## React Compiler
+Agregué ejemplos en cada campo del formulario:
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+<input placeholder="Ej: Lola" />
+<input placeholder="Ej: 3" />
+<input placeholder="Ej: 250" />
 
-## Expanding the ESLint configuration
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+También modifiqué el campo type y status para que sea más evidente que debe seleccionarse una opción.
+
+¿ Por qué mejora la experiencia?
+
+El usuario entiende inmediatamente qué información debe meter.
+
+Evita errores comunes.
+
+Hace el formulario más amigable y rápido de completar.
+
+Mejora 2: Mensaje de éxito más visible después de crear un animal
+ 
+
+Me aseguré de que el formulario muestre un mensaje verde claro cuando el animal se crea con éxito:
+
+setFormMessage("Animal created successfully 🐄");
+
+
+Y que aparezca a través del componente <Alert variant="success">.
+
+ Por qué mejora la experiencia
+
+El usuario recibe retroalimentación inmediata.
+
+Confirma que el formulario sí funcionó.
+
+Transmite claridad y reduce la confusión.
