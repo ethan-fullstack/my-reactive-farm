@@ -1,16 +1,40 @@
-# React + Vite
+# Actividad 2 — Agregar un filtro nuevo
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+## Filtro agregado
 
-Currently, two official plugins are available:
+Se añadió un filtro por **edad** (`ageFilter`) que permite al usuario filtrar los animales por su edad.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Líneas de código agregadas/modificadas
 
-## React Compiler
+- Estado para el filtro:
+  ```javascript
+  const [ageFilter, setAgeFilter] = useState("all");
+  ```
+- Dropdown en la interfaz de filtros:
+  ```javascript
+  <label className="sr-only" htmlFor="age-filter">Age</label>
+  <select
+    id="age-filter"
+    value={ageFilter}
+    onChange={(e) => setAgeFilter(e.target.value)}
+  >
+    <option value="all">All ages</option>
+    <option value="1">1 year</option>
+    <option value="2">2 years</option>
+    <option value="3">3 years</option>
+  </select>
+  ```
+- Modificación en la lógica de filtrado:
+  ```javascript
+  const byAge = ageFilter === "all" || a.age === parseInt(ageFilter);
+  return byType && byStatus && byAge && byQuery;
+  ```
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Qué cambió visualmente
 
-## Expanding the ESLint configuration
+Se agregó un nuevo dropdown en los filtros que permite seleccionar la edad de los animales. Al elegir una edad específica, la lista de animales se actualiza automáticamente mostrando solo los animales que cumplen con ese criterio. Si se selecciona "All ages", se muestran todos los animales.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Relación con el renderizado en React
+
+- React vuelve a renderizar la lista de animales cada vez que cambia el estado `ageFilter`.
+- Esto permite que la interfaz se actualice dinámicamente sin recargar la página, mostrando únicamente los animales que coinciden con el filtro seleccionado.
